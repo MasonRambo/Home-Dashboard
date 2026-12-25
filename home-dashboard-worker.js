@@ -54,7 +54,7 @@ function myWidgets(dash) {
 const SOURCES = {
 };
 
-const VERSION = "12";
+const VERSION = "13";
 const DAY = 86400000;
 const COLORS = ["blue", "green", "orange", "purple", "red", "teal", "pink", "yellow", "gray"];
 
@@ -938,6 +938,13 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
 #dots i.on{background:#fff}
 #hint{display:none;position:absolute;left:50%;bottom:28px;width:400px;margin-left:-200px;height:48px;line-height:48px;border-radius:24px;background:rgba(14,20,36,.92);color:#fff;font-size:16px;text-align:center;z-index:6}
 
+#probe{position:fixed;left:0;top:0;right:0;bottom:0;visibility:hidden;pointer-events:none}
+html:-webkit-full-screen{width:100%;height:100%;background:#10182c}
+html:fullscreen{width:100%;height:100%;background:#10182c}
+.dodge .in>.mid{left:68px!important;right:0}
+.dodge .clk{font-size:72px}
+.dodge .clk i{font-size:21px;margin-left:5px}
+.dodge .clk+div{font-size:20px!important;white-space:nowrap}
 #full{display:none;position:absolute;left:50%;bottom:24px;width:150px;margin-left:-75px;height:48px;border-radius:24px;background:#1262c4;color:#fff;font-size:16px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.4);z-index:6}
 #sheet ol{margin:8px 0 0 20px;font-size:17px;line-height:27px}
 #grid{position:absolute;left:0;top:0;right:0;bottom:0;-webkit-transform-origin:50% 0;transform-origin:50% 0;-webkit-transition:-webkit-transform .2s;transition:transform .2s}
@@ -1078,6 +1085,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
 <style id="frost"></style>
 </head>
 <body>
+<div id="probe"></div>
 <div id="wall"><canvas id="sky0"></canvas><canvas id="sky1"></canvas><div id="fall"></div></div>
 <div id="grid"><div id="slots"></div><div id="ghost"></div></div>
 <div id="dots"></div>
@@ -1266,7 +1274,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     listen(kSheet || (dim && knock !== 'off'));
     fall(dim ? '' : w.fall, w.heavy);
     if (!photo || !mask || !puffs) return;
-    var L = lightNow(t, S[0], S[1]), W = Math.round(window.innerWidth * DPR), H = Math.round(window.innerHeight * DPR), i, key = W + 'x' + H + '|' + [w.cloud, w.dark, w.haze, w.white].join();
+    var L = lightNow(t, S[0], S[1]), W = Math.round(G.W * DPR), H = Math.round(G.H * DPR), i, key = W + 'x' + H + '|' + [w.cloud, w.dark, w.haze, w.white].join();
     for (i = 0; i < L.length; i++) key += ',' + (i < 9 || (i > 16 && i < 20) ? Math.round(L[i] / 6) : Math.round(L[i] * 20));
     if (key === drawn) return;
     drawn = key;
@@ -2064,12 +2072,27 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
   /* ================= GRID ================= */
   var G, items = [], page = 0, editing = false, sel = null, els = {}, STORE = 'widgets' + BASE;
   var FIRST = { land: [['clock', 'M', 0, 0], ['next', 'M', 0, 1], ['weather', 'L', 0, 2], ['calendar', 'F', 2, 0]], port: [['clock', 'M', 0, 0], ['next', 'M', 0, 1], ['weather', 'L', 2, 0], ['calendar', 'F', 0, 2]] };
+  function screenSize() {
+    /* older Safari can report the old window size in full screen, so measure a real element */
+    var b = $('probe').getBoundingClientRect();
+    return [Math.round(b.width) || window.innerWidth, Math.round(b.height) || window.innerHeight];
+  }
   function measure() {
-    var W = window.innerWidth, H = window.innerHeight, land = W >= H, C = land ? 6 : 4, R = land ? 4 : 6, gap = 12, pad = 16;
-    G = { key: land ? 'land' : 'port', C: C, R: R, W: W, H: H, cw: (W - 2 * pad - (C - 1) * gap) / C, ch: (H - 2 * pad - (R - 1) * gap) / R, gap: gap, pad: pad };
+    var z = screenSize(), W = z[0], H = z[1], land = W >= H, C = land ? 6 : 4, R = land ? 4 : 6, gap = 12, pad = 16, top = 0, i, o;
+    /* Safari's own X sits top left in full screen. A medium clock there slides
+       right; with anything else there, the grid starts just below it. */
+    var x = touchable && isFull(), slide = false;
+    if (x) for (i = 0; i < items.length; i++) { o = items[i]; if (o.p === page && !o.x && !o.y) { slide = o.k === 'clock' && o.z === 'M'; if (!slide) top = 44; } }
+    G = { key: land ? 'land' : 'port', C: C, R: R, W: W, H: H, cw: (W - 2 * pad - (C - 1) * gap) / C, ch: (H - top - 2 * pad - (R - 1) * gap) / R, gap: gap, pad: pad, top: top, slide: slide };
+  }
+  function relayout() {
+    if ($('ta') || $('gi')) return; /* the keyboard is up */
+    var k = G.key; measure();
+    if (G.key !== k) { loadLayout(); page = 0; sel = null; view = homeView(); }
+    slots(); bar(); drawSky(); render();
   }
   function px(n, u) { return n * u + (n - 1) * G.gap; }
-  function rect(x, y, s) { return { l: G.pad + x * (G.cw + G.gap), t: G.pad + y * (G.ch + G.gap), w: px(SIZES[s][0], G.cw), h: px(SIZES[s][1], G.ch) }; }
+  function rect(x, y, s) { return { l: G.pad + x * (G.cw + G.gap), t: G.pad + G.top + y * (G.ch + G.gap), w: px(SIZES[s][0], G.cw), h: px(SIZES[s][1], G.ch) }; }
   function uid() { return 'w' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
   function fresh() { var o = [], a = FIRST[G.key], i; for (i = 0; i < a.length; i++) o.push({ id: uid(), k: a[i][0], z: a[i][1], x: a[i][2], y: a[i][3], p: 0, opt: {} }); return o; }
   function readAll() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
@@ -2153,11 +2176,12 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
   function look(o) { return o.opt.look || (types[o.k] && types[o.k].look) || 'card'; }
   function render() {
     var g = $('grid'), i, seen = {}, o, el, r, h;
+    measure();
     for (i = 0; i < items.length; i++) {
       o = items[i]; if (o.p !== page) continue;
       seen[o.id] = 1; r = rect(o.x, o.y, o.z); el = els[o.id];
       if (!el) { el = els[o.id] = document.createElement('div'); el.innerHTML = '<div class="in"></div><div class="cover"></div>'; el.setAttribute('data-id', o.id); g.appendChild(el); }
-      el.className = 'w' + (sel === o.id ? ' sel' : '');
+      el.className = 'w' + (sel === o.id ? ' sel' : '') + (G.slide && !o.x && !o.y ? ' dodge' : '');
       el.style.cssText = box(r.l, r.t, r.w, r.h);
       el.firstChild.className = 'in ' + look(o);
       el.firstChild.style.backgroundPosition = '0 0,' + -r.l.toFixed(1) + 'px ' + -r.t.toFixed(1) + 'px';
@@ -2209,7 +2233,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     if (a === 'done') { edit(false); return; }
     if (a === 'add') { gallery(); return; }
     if (a === 'knock') { knockSheet(); return; }
-    if (a === 'full') { if (isFull()) leaveFull(); else goFull(); return; }
+    if (a === 'full') { if (isFull()) { keepFull(false); leaveFull(); } else { keepFull(true); goFull(); } return; }
     if (a === 'turn') page = (page + 1) % pages();
     if (a === 'reset') { if (sure) { items = fresh(); page = 0; sure = false; save(); } else sure = true; }
     if (o) {
@@ -2303,7 +2327,9 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
   /* ---------- full screen ----------
      Opened from its home screen icon, the dashboard is already full screen.
      In a browser, a button appears for a few seconds after each touch. */
-  var installed = !!navigator.standalone || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches), fullT = 0;
+  var installed = !!navigator.standalone || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches), fullT = 0, touchable = 'ontouchstart' in window, stay = false;
+  try { stay = localStorage.getItem('full') === '1'; } catch (e) {}
+  function keepFull(v) { stay = v; try { localStorage.setItem('full', v ? '1' : '0'); } catch (e) {} }
   function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
   function offerFull(ms) {
     if (installed || isFull() || editing || $('hint').style.display === 'block' || $('veil').style.display === 'block') return;
@@ -2320,8 +2346,13 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
   function fullHelp() {
     sheet('<h2>Full screen for good</h2><p>Put the dashboard on your home screen. Opened from there, it never shows the address bar.</p><ol><li>Tap the Share button in Safari.</li><li>Tap Add to Home Screen, then Add.</li><li>Open it from the new icon.</li></ol><button data-do="close">Done</button>');
   }
-  $('full').onclick = goFull;
-  function fullChanged() { hideFull(); bar(); }
+  $('full').onclick = function () { keepFull(true); goFull(); };
+  function fullChanged() { hideFull(); relayout(); setTimeout(relayout, 350); setTimeout(relayout, 1200); }
+  /* Once chosen, full screen comes back at the next tap after a reload or a
+     stray swipe. Browsers only allow it from a tap. Exit full screen ends it. */
+  document.addEventListener('click', function (e) {
+    if (stay && touchable && !installed && !isFull() && !$('ta') && !$('gi') && !$('full').contains(e.target) && !$('edit').contains(e.target)) goFull();
+  }, false);
   document.addEventListener('fullscreenchange', fullChanged, false);
   document.addEventListener('webkitfullscreenchange', fullChanged, false);
 
@@ -2473,6 +2504,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
       lastTouch = 0; shut(); if (editing) edit(false);
       page = 0; view = homeView(); anchor = midnight(n); lastMin = -1;
     }
+    var z = screenSize(); if (z[0] !== G.W || z[1] !== G.H) relayout(); /* catches size changes Safari didn't announce */
     if (n.getMinutes() !== lastMin) { lastMin = n.getMinutes(); redraw(); }
     if (Date.now() >= nextLoad || nextLoad - Date.now() > REFRESH * 2) load();
     polls(); moveSong();
@@ -2486,12 +2518,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
       if (BASE && navigator.serviceWorker) navigator.serviceWorker.register(BASE + '/sw.js', { scope: BASE }).catch(function () {});
       loadPhoto(); tick(); offerFull(12000); setInterval(tick, 1000); setInterval(playRadar, 700);
       document.addEventListener('visibilitychange', function () { if (!document.hidden) { nextLoad = Math.min(nextLoad, lastOk + 60000); tick(); } }, false);
-      window.onresize = function () {
-        drawSky();
-        if ($('ta') || $('gi')) return; /* the keyboard is up */
-        var k = G.key; measure(); if (G.key !== k) { loadLayout(); page = 0; sel = null; view = homeView(); }
-        slots(); bar(); render();
-      };
+      window.onresize = relayout;
     }
   };
 })();
