@@ -54,7 +54,7 @@ function myWidgets(dash) {
 const SOURCES = {
 };
 
-const VERSION = "13";
+const VERSION = "14";
 const DAY = 86400000;
 const COLORS = ["blue", "green", "orange", "purple", "red", "teal", "pink", "yellow", "gray"];
 
@@ -737,7 +737,7 @@ const PAGE = `<!DOCTYPE html>
 <title>Home</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Home">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="__BASE__/icon.png">
@@ -932,7 +932,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
 #sheet .vol span{flex:1;text-align:center;font-size:16px;font-weight:600}
 .note{white-space:pre-wrap;word-wrap:break-word;font-size:18px;line-height:25px;overflow:hidden}
 
-#net{display:none;position:absolute;left:50%;top:4px;width:260px;margin-left:-130px;height:26px;line-height:26px;border-radius:13px;background:#b3331d;color:#fff;font-size:13px;font-weight:600;text-align:center;z-index:5}
+#net{display:none;position:absolute;left:50%;top:22px;width:260px;margin-left:-130px;height:26px;line-height:26px;border-radius:13px;background:#b3331d;color:#fff;font-size:13px;font-weight:600;text-align:center;z-index:5}
 #dots{position:absolute;left:0;right:0;bottom:4px;height:8px;text-align:center;font-size:0}
 #dots i{display:inline-block;width:7px;height:7px;border-radius:4px;margin:0 4px;background:rgba(255,255,255,.45)}
 #dots i.on{background:#fff}
@@ -2083,6 +2083,7 @@ html:fullscreen{width:100%;height:100%;background:#10182c}
        right; with anything else there, the grid starts just below it. */
     var x = touchable && isFull(), slide = false;
     if (x) for (i = 0; i < items.length; i++) { o = items[i]; if (o.p === page && !o.x && !o.y) { slide = o.k === 'clock' && o.z === 'M'; if (!slide) top = 44; } }
+    if (installed && window.screen && H >= (land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height))) top = 8;
     G = { key: land ? 'land' : 'port', C: C, R: R, W: W, H: H, cw: (W - 2 * pad - (C - 1) * gap) / C, ch: (H - top - 2 * pad - (R - 1) * gap) / R, gap: gap, pad: pad, top: top, slide: slide };
   }
   function relayout() {
@@ -2233,7 +2234,7 @@ html:fullscreen{width:100%;height:100%;background:#10182c}
     if (a === 'done') { edit(false); return; }
     if (a === 'add') { gallery(); return; }
     if (a === 'knock') { knockSheet(); return; }
-    if (a === 'full') { if (isFull()) { keepFull(false); leaveFull(); } else { keepFull(true); goFull(); } return; }
+    if (a === 'full') { if (isFull()) { keepFull(false); leaveFull(); } else askFull(); return; }
     if (a === 'turn') page = (page + 1) % pages();
     if (a === 'reset') { if (sure) { items = fresh(); page = 0; sure = false; save(); } else sure = true; }
     if (o) {
@@ -2300,6 +2301,7 @@ html:fullscreen{width:100%;height:100%;background:#10182c}
     if (a === 'wxday') { $('wide').innerHTML = weatherView(+find(e.target, 'data-x')); return; }
     if (a === 'tick' || a === 'drop') { var li = +find(e.target, 'data-x'); if (a === 'tick') groceries[li].d = !groceries[li].d; else groceries.splice(li, 1); saveList(); return; }
     if (a === 'sweep') { groceries = groceries.filter(function (g) { return !g.d; }); saveList(); return; }
+    if (a === 'safari') { shut(); keepFull(true); goFull(); return; }
     if (a === 'blue') { bluetooth(); return; }
     if (a === 'beep') { speak(['This is your wall dashboard. Sound is working.']); return; }
     if (a === 'again2') { openSpeakers(true); return; }
@@ -2344,12 +2346,15 @@ html:fullscreen{width:100%;height:100%;background:#10182c}
   }
   function leaveFull() { var out = document.exitFullscreen || document.webkitExitFullscreen; if (out) out.call(document); }
   function fullHelp() {
-    sheet('<h2>Full screen for good</h2><p>Put the dashboard on your home screen. Opened from there, it never shows the address bar.</p><ol><li>Tap the Share button in Safari.</li><li>Tap Add to Home Screen, then Add.</li><li>Open it from the new icon.</li></ol><button data-do="close">Done</button>');
+    var d = document.documentElement, can = touchable && (d.requestFullscreen || d.webkitRequestFullscreen);
+    sheet('<h2>Full screen, with no X</h2><p>Open the dashboard from your home screen. No address bar and no X, every time.</p><ol><li>Tap the Share button at the top of Safari.</li><li>Tap Add to Home Screen, then Add.</li><li>Press Home and open the new icon.</li></ol>' +
+      (can ? '<p class="soft" style="margin-top:12px">Safari’s own full screen always shows an X. Pull down to leave it.</p><button data-do="safari" class="alt">Use Safari’s anyway</button>' : '') + '<button data-do="close">Done</button>');
   }
-  $('full').onclick = function () { keepFull(true); goFull(); };
-  function fullChanged() { hideFull(); relayout(); setTimeout(relayout, 350); setTimeout(relayout, 1200); }
-  /* Once chosen, full screen comes back at the next tap after a reload or a
-     stray swipe. Browsers only allow it from a tap. Exit full screen ends it. */
+  function askFull() { if (touchable) fullHelp(); else goFull(); }
+  $('full').onclick = function () { hideFull(); askFull(); };
+  function fullChanged() { hideFull(); if (!isFull()) keepFull(false); /* pulled down: stay out */ relayout(); setTimeout(relayout, 350); setTimeout(relayout, 1200); }
+  /* After a reload, full screen comes back at the next tap: browsers only
+     allow it from a tap. Pulling down to leave turns this off. */
   document.addEventListener('click', function (e) {
     if (stay && touchable && !installed && !isFull() && !$('ta') && !$('gi') && !$('full').contains(e.target) && !$('edit').contains(e.target)) goFull();
   }, false);
