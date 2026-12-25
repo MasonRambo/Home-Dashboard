@@ -1,0 +1,10 @@
+name = "home-dashboard"
+main = "home-dashboard-worker.js"
+compatibility_date = "2026-12-01"
+
+# Send the file exactly as it is
+no_bundle = true
+
+# Keep settings that were added on the Cloudflare website
+keep_vars = true
+workers_dev = true
