@@ -54,7 +54,7 @@ function myWidgets(dash) {
 const SOURCES = {
 };
 
-const VERSION = "10";
+const VERSION = "12";
 const DAY = 86400000;
 const COLORS = ["blue", "green", "orange", "purple", "red", "teal", "pink", "yellow", "gray"];
 
@@ -236,7 +236,7 @@ async function getWeather(at) {
   if (!at) return { place: "", weather: null, official: [] };
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + at.lat.toFixed(2) + "&longitude=" + at.lon.toFixed(2) +
     "&current=temperature_2m,apparent_temperature,weather_code,is_day" +
-    "&hourly=temperature_2m,apparent_temperature,uv_index,weather_code,is_day,precipitation,snowfall,precipitation_probability,wind_gusts_10m&forecast_days=6" +
+    "&hourly=temperature_2m,apparent_temperature,uv_index,relative_humidity_2m,wind_speed_10m,weather_code,is_day,precipitation,snowfall,precipitation_probability,wind_gusts_10m&forecast_days=6" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset" +
     "&timeformat=unixtime&timezone=auto" + (at.us ? "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch" : "");
   const [weather, official] = await Promise.all([
@@ -839,6 +839,63 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
 .play.wide svg{position:absolute;left:0;top:50%;margin-top:-26px}
 .mini{position:absolute;right:8px;top:50%;margin-top:-40px;width:68px;height:80px;z-index:2;font-size:13px;font-weight:600}
 .mini svg{display:block;width:46px;height:46px;margin:0 auto 5px}
+[data-wx],.gi{cursor:pointer}
+#wide{position:absolute;left:50%;top:50%;width:800px;height:580px;margin:-290px 0 0 -400px;border-radius:18px;background:#f6f8fc;box-shadow:0 14px 50px rgba(0,0,0,.4);overflow:hidden;-webkit-transform-origin:0 0;transform-origin:0 0;transition:transform .22s ease-out,opacity .18s}
+.dark #wide{background:#232838;color:#eef1f7}
+#wide h2{font-size:24px;line-height:30px;font-weight:700}
+#wide .scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+.wxv .x{position:absolute;right:16px;top:16px;height:44px;padding:0 20px;border-radius:9px;background:#1262c4;color:#fff;font-size:16px;font-weight:600;z-index:2}
+.wh{position:absolute;left:24px;right:120px;top:16px;height:72px;padding-left:84px}
+.wh .wi{left:0;right:auto}
+.wh p{font-size:17px;line-height:32px;white-space:nowrap}
+.wh p b{font-size:28px;font-weight:400;margin-right:6px}
+.dseg{position:absolute;left:24px;right:24px;top:102px;height:56px;display:flex}
+.dseg button{flex:1;height:56px;margin-right:6px;border-radius:10px;background:rgba(110,120,140,.14);font-size:15px;font-weight:600}
+.dseg button:last-child{margin:0}
+.dseg svg{width:28px;height:28px;vertical-align:middle;margin-left:6px}
+.dseg .on{background:#d2e3f8;color:#0e3d76}
+.dark .dseg .on{background:#36568a;color:#fff}
+.wxv .scroll{position:absolute;left:0;right:0;top:172px;height:130px;padding:0 24px}
+.hs{display:flex;height:112px}
+.hs .hr{flex:none;width:62px;font-size:14px;line-height:19px}
+.hs .hr svg{width:34px;height:34px;margin:3px auto}
+.hs .hr b{display:block;font-size:18px;line-height:24px}
+.hs em{display:block;height:18px;font-style:normal;font-size:13px;line-height:18px;color:#1767b5}
+.dark .hs em{color:#9fd0ff}
+.tls{position:absolute;left:18px;right:18px;top:312px;bottom:16px;display:flex;flex-wrap:wrap}
+.tl{width:33.33%;height:50%;padding:0 6px;font-size:14px;line-height:19px}
+.tl{border-top:1px solid rgba(110,120,140,.25);padding-top:14px}
+.tl b{display:block;font-size:24px;line-height:36px;font-weight:500}
+.gt{position:absolute;left:0;top:0;right:0}
+.gt .lab{line-height:24px}
+.gi{float:left;height:25px;line-height:25px;font-size:15px;padding-right:8px}
+.gi i,.gr2 i{display:inline-block;width:15px;height:15px;border-radius:8px;border:2px solid #7a869b;margin-right:8px;vertical-align:-3px}
+.did{opacity:.62}
+.gi.did{text-decoration:line-through}
+.did i{background:#217f4b;border-color:#217f4b}
+.did i svg{display:block;width:100%;height:100%}
+.glist .gh{position:absolute;left:24px;right:16px;top:14px;height:44px;display:flex}
+.glist .gh h2{flex:1;line-height:44px}
+.glist .gh h2 span{font-size:17px;font-weight:500;margin-left:6px}
+.glist .gh button,.glist form button{height:44px;padding:0 18px;margin-left:8px;border-radius:9px;background:#1262c4;color:#fff;font-size:16px;font-weight:600}
+.glist .gh .alt{background:#d3deee;color:#143a6b}
+.dark .glist .gh .alt{background:#3b4560;color:#e8effb}
+.glist form{position:absolute;left:24px;right:16px;top:70px;display:flex}
+#gi{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid #8b93a3;border-radius:9px;background:#fff;color:#1c2230;font:18px -apple-system,Helvetica,Arial,sans-serif;-webkit-appearance:none;-webkit-user-select:text;user-select:text}
+#gi:focus{outline:2px solid #2e8bff;outline-offset:-1px}
+.glist .scroll{position:absolute;left:0;right:0;top:126px;bottom:0;padding:0 16px 12px 24px}
+.gr2{display:flex;height:48px;border-bottom:1px solid rgba(110,120,140,.22)}
+.gr2 button{flex:1;min-width:0;height:47px;text-align:left;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr2.did button:first-child{text-decoration:line-through}
+.gr2 i{width:24px;height:24px;border-radius:13px;margin-right:14px;vertical-align:-6px}
+.gr2 .gx{flex:none;width:48px;text-align:center;font-size:24px}
+.gempty{padding-top:18px;font-size:17px}
+/* sit above the on-screen keyboard while typing */
+#wide.typing{top:8px;height:336px;margin-top:0;transition:none}
+@media (orientation:portrait){
+  #wide{width:704px;margin-left:-352px}
+  #wide.typing{height:620px}
+}
 .dot{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:7px;vertical-align:-1px}
 .airn{position:absolute;left:0;top:-4px;font-size:44px;line-height:46px;font-weight:300;letter-spacing:-1px}
 .map{position:absolute;left:0;top:0;right:0;bottom:0;background:#dfe3dc}
@@ -881,6 +938,8 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
 #dots i.on{background:#fff}
 #hint{display:none;position:absolute;left:50%;bottom:28px;width:400px;margin-left:-200px;height:48px;line-height:48px;border-radius:24px;background:rgba(14,20,36,.92);color:#fff;font-size:16px;text-align:center;z-index:6}
 
+#full{display:none;position:absolute;left:50%;bottom:24px;width:150px;margin-left:-75px;height:48px;border-radius:24px;background:#1262c4;color:#fff;font-size:16px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.4);z-index:6}
+#sheet ol{margin:8px 0 0 20px;font-size:17px;line-height:27px}
 #grid{position:absolute;left:0;top:0;right:0;bottom:0;-webkit-transform-origin:50% 0;transform-origin:50% 0;-webkit-transition:-webkit-transform .2s;transition:transform .2s}
 #grid.editing{-webkit-transform:translateY(6px) scale(.88);transform:translateY(6px) scale(.88)}
 .slot{display:none;position:absolute;border-radius:16px;border:2px dashed rgba(255,255,255,.4)}
@@ -1009,6 +1068,10 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
 #sheet .good{color:#1c7a45;font-weight:600}
 .dark #sheet .good{color:#7fdba6}
 #ta{width:100%;height:150px;padding:10px;font:18px -apple-system,Helvetica,sans-serif;border:1px solid #8b93a3;border-radius:8px;background:#fff;color:#1c2230;-webkit-user-select:text;user-select:text}
+.glass #seg button.on,.bare #seg button.on{color:#1c2230;text-shadow:none}
+.dark .glass #seg button.on,.dark .bare #seg button.on{color:#fff}
+.glass #seg:before,.bare #seg:before{background:rgba(255,255,255,.2)}
+.glass .warn,.bare .warn{color:#ffc2b3!important}
 .glass #nav button,.bare #nav button{color:#a9d2ff}
 .glass .head.today,.bare .head.today{color:#ffb0a8}
 </style>
@@ -1020,6 +1083,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
 <div id="dots"></div>
 <div id="net"></div>
 <div id="hint">Press and hold anywhere to edit your widgets</div>
+<button id="full">Full screen</button>
 <div id="edit"><div id="el"></div><div id="er"></div></div>
 <div id="veil"></div>
 <div id="dim"></div>
@@ -1468,7 +1532,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     var span = Math.max(1, hi - lo);
     for (i = d0; i < end; i++) {
       var a = D.temperature_2m_min[i], b = D.temperature_2m_max[i], pr = D.precipitation_probability_max[i];
-      h += '<div class="dy" style="height:' + rowH + 'px"><span class="dn">' + (i === d0 ? 'Today' : DN[new Date((D.time[i] + 43200) * 1000).getDay()].slice(0, 3)) + '</span>' + icon(D.weather_code[i], 1) + '<span class="dp">' + (pr >= 20 ? pr + '%' : '') + '</span><span class="dl soft">' + deg(a) + '</span><span class="dt"><i style="left:' + Math.round((a - lo) / span * 100) + '%;right:' + Math.round((hi - b) / span * 100) + '%"></i></span><span class="dh">' + deg(b) + '</span></div>';
+      h += '<div class="dy" data-wx="' + i + '" style="height:' + rowH + 'px"><span class="dn">' + (i === d0 ? 'Today' : DN[new Date((D.time[i] + 43200) * 1000).getDay()].slice(0, 3)) + '</span>' + icon(D.weather_code[i], 1) + '<span class="dp">' + (pr >= 20 ? pr + '%' : '') + '</span><span class="dl soft">' + deg(a) + '</span><span class="dt"><i style="left:' + Math.round((a - lo) / span * 100) + '%;right:' + Math.round((hi - b) / span * 100) + '%"></i></span><span class="dh">' + deg(b) + '</span></div>';
     }
     return h;
   }
@@ -1482,12 +1546,12 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     if (!wx || !wx.current) return needWx();
     var k = wx.current, L = alerts(), pic = '<div class="wi">' + icon(k.weather_code, k.is_day) + '</div>', where = data ? data.place : '', h;
     var line = '<div class="txt soft cut">' + words(k.weather_code) + ', feels like ' + deg(k.apparent_temperature) + '</div>';
-    if (c.cols === 1) return '<div class="mid"><div class="lab cut">' + esc(where) + '</div><div class="sm" style="position:relative"><div class="big">' + deg(k.temperature_2m) + '</div>' + pic + '</div><div class="txt soft cut">' + words(k.weather_code) + '</div><div class="txt soft cut">Feels ' + deg(k.apparent_temperature) + '</div></div>';
-    if (c.rows === 1) return '<div class="mid"><div class="sm" style="position:relative;height:58px;padding-left:94px"><div class="big" style="position:absolute;left:0;top:0">' + deg(k.temperature_2m) + '</div><div class="lab cut" style="padding:9px 50px 0 0">' + esc(where) + '</div><div class="txt soft cut" style="padding-right:50px">' + (L.length ? '<button data-act="alerts">' + esc(L[0].short) + '</button>' : words(k.weather_code)) + '</div>' + pic + '</div><div class="hours" style="margin-top:6px">' + hourStrip(5) + '</div></div>';
+    if (c.cols === 1) return '<div class="mid" data-wx="0"><div class="lab cut">' + esc(where) + '</div><div class="sm" style="position:relative"><div class="big">' + deg(k.temperature_2m) + '</div>' + pic + '</div><div class="txt soft cut">' + words(k.weather_code) + '</div><div class="txt soft cut">Feels ' + deg(k.apparent_temperature) + '</div></div>';
+    if (c.rows === 1) return '<div class="mid" data-wx="0"><div class="sm" style="position:relative;height:58px;padding-left:94px"><div class="big" style="position:absolute;left:0;top:0">' + deg(k.temperature_2m) + '</div><div class="lab cut" style="padding:9px 50px 0 0">' + esc(where) + '</div><div class="txt soft cut" style="padding-right:50px">' + (L.length ? '<button data-act="alerts">' + esc(L[0].short) + '</button>' : words(k.weather_code)) + '</div>' + pic + '</div><div class="hours" style="margin-top:6px">' + hourStrip(5) + '</div></div>';
     var room = c.h - 22, n = Math.min(L.length, c.rows > 2 ? 2 : 1), rows;
-    h = '<div style="position:relative;height:93px"><div class="lab cut" style="padding-right:76px;line-height:20px">' + esc(where) + '</div><div class="big">' + deg(k.temperature_2m) + '</div>' + line + pic + '</div>';
+    h = '<div data-wx="0" style="position:relative;height:93px"><div class="lab cut" style="padding-right:76px;line-height:20px">' + esc(where) + '</div><div class="big">' + deg(k.temperature_2m) + '</div>' + line + pic + '</div>';
     if (n) h += '<div style="padding-top:7px">' + strips(L, n) + '</div>';
-    h += '<div class="hours rule" style="margin-top:' + (n ? 3 : 8) + 'px">' + hourStrip(5) + '</div>';
+    h += '<div class="hours rule" data-wx="0" style="margin-top:' + (n ? 3 : 8) + 'px">' + hourStrip(5) + '</div>';
     room -= 93 + (n ? 7 + n * 34 + 3 : 8) + 82;
     rows = Math.max(0, Math.min(5, Math.floor(room / 24)));
     return '<div class="pad">' + h + dayRows(rows, Math.min(44, Math.floor(room / Math.max(1, rows)))) + '</div>';
@@ -1510,8 +1574,8 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
       if ((i - f) % 3 === 0) labs += '<div style="flex:1">' + tm(H.time[i] * 1000 - 3600000) + '</div>';
     }
     var gust = 'Gusts to ' + Math.round(g) + (data && data.us === false ? ' km/h' : ' mph');
-    if (c.cols === 1) return '<div class="mid"><div class="lab soft">Next 12 hours</div><div class="big">' + top + '%</div><div class="txt">rain or snow</div><div class="txt soft">' + gust + '</div></div>';
-    return '<div class="pad"><div class="lab cut">' + top + '% rain or snow <span class="soft" style="font-weight:400">&nbsp;' + gust + '</span></div><div class="bars" style="height:' + Math.round(c.h - 72) + 'px">' + bars + '</div><div class="soft" style="position:absolute;left:0;right:0;bottom:-1px;display:flex;font-size:12px;line-height:16px">' + labs + '</div></div>';
+    if (c.cols === 1) return '<div class="mid" data-wx="0"><div class="lab soft">Next 12 hours</div><div class="big">' + top + '%</div><div class="txt">rain or snow</div><div class="txt soft">' + gust + '</div></div>';
+    return '<div class="pad" data-wx="0"><div class="lab cut">' + top + '% rain or snow <span class="soft" style="font-weight:400">&nbsp;' + gust + '</span></div><div class="bars" style="height:' + Math.round(c.h - 72) + 'px">' + bars + '</div><div class="soft" style="position:absolute;left:0;right:0;bottom:-1px;display:flex;font-size:12px;line-height:16px">' + labs + '</div></div>';
   } });
 
   widget('sun', { name: 'Sun', about: 'Sunrise, sunset and daylight left', sizes: ['S', 'M'], draw: function (c) {
@@ -1522,8 +1586,8 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     var f = (t - r) / (s - r), up = f >= 0 && f <= 1, a = Math.PI * (1 - Math.max(0, Math.min(1, f))), x = 60 + 50 * Math.cos(a), y = 56 - 46 * Math.sin(a), left = Math.round((s - t) / 60);
     var arc = '<svg viewBox="0 0 120 64" style="display:block;width:' + (c.cols > 1 ? 130 : 112) + 'px;height:' + (c.cols > 1 ? 70 : 60) + 'px"><path d="M10 56A50 46 0 0 1 110 56" fill="none" stroke="#e59a2f" stroke-width="3" stroke-dasharray="4 5"/><path d="M2 57h116" stroke="#8d9bb0" stroke-width="2"/>' + (up ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7" fill="#f5a623"/>' : '') + '</svg>';
     var info = '<div class="txt">Sunrise ' + tm(r * 1000) + '</div><div class="txt">Sunset ' + tm(s * 1000) + '</div>';
-    if (c.cols === 1) return '<div class="mid">' + arc + '<div style="margin-top:6px">' + info + '</div></div>';
-    return '<div class="mid"><div style="float:right">' + arc + '</div><div class="lab" style="line-height:26px">' + (up ? (left >= 60 ? Math.floor(left / 60) + ' hr ' : '') + left % 60 + ' min of sun left' : 'Sun is down') + '</div>' + info + '</div>';
+    if (c.cols === 1) return '<div class="mid" data-wx="0">' + arc + '<div style="margin-top:6px">' + info + '</div></div>';
+    return '<div class="mid" data-wx="0"><div style="float:right">' + arc + '</div><div class="lab" style="line-height:26px">' + (up ? (left >= 60 ? Math.floor(left / 60) + ' hr ' : '') + left % 60 + ' min of sun left' : 'Sun is down') + '</div>' + info + '</div>';
   } });
 
   widget('calendar', { name: 'Calendar', about: 'Day, 3 days, week or month', sizes: ['D', 'X', 'F'], cal: true, single: true, draw: function (c) {
@@ -1770,6 +1834,87 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
   }
   var kTimer = 0;
   function meter() { var m = $('meter'); if (m) { m.firstChild.style.width = Math.min(100, kPeak / 3 * 100) + '%'; kPeak *= .6; } }
+
+  /* ================= WEATHER, OPENED UP ================= */
+  function dayIndex() { var D = wx.daily, i = 0, t = midnight(new Date()).getTime() / 1000; while (i < D.time.length - 1 && D.time[i] + 43200 < t) i++; return i; }
+  function weatherView(i) {
+    var D = wx.daily, H = wx.hourly, us = !data || data.us !== false, t0 = dayIndex(), now = Date.now() / 1000, j, h = '', k, c = wx.current;
+    if (!(i >= t0 && i < D.time.length)) i = t0;
+    var today = i === t0, d = new Date((D.time[i] + 43200) * 1000), a = today ? now - 3600 : midnight(d).getTime() / 1000, b = today ? now + 24 * 3600 : add(midnight(d), 1).getTime() / 1000;
+    var lo = 999, hi = -999, wet = 0, snow = 0, wind = 0, gust = 0, uv = 0, hum = 0, n = 0, strip = '', end = add(midnight(d), 1).getTime() / 1000;
+    for (j = 0; j < H.time.length; j++) {
+      if (today ? H.time[j] <= a || H.time[j] > b : H.time[j] < a || H.time[j] >= b) continue;
+      var pr = H.precipitation_probability ? H.precipitation_probability[j] || 0 : 0, first = today && H.time[j] <= now;
+      strip += '<div class="hr"><span class="soft">' + (first ? 'Now' : tm(H.time[j] * 1000)) + '</span>' + icon(first ? c.weather_code : H.weather_code[j], first ? c.is_day : H.is_day[j]) + '<b>' + deg(first ? c.temperature_2m : H.temperature_2m[j]) + '</b><em>' + (pr >= 10 ? pr + '%' : '') + '</em></div>';
+      if (H.time[j] >= end) continue; /* the summary below is for this day only */
+      n++;
+      var f = (H.apparent_temperature || H.temperature_2m)[j]; lo = Math.min(lo, f); hi = Math.max(hi, f);
+      if (H.precipitation) { wet += H.precipitation[j] || 0; snow += H.snowfall[j] || 0; gust = Math.max(gust, H.wind_gusts_10m[j] || 0); }
+      if (H.wind_speed_10m) wind = Math.max(wind, H.wind_speed_10m[j] || 0);
+      if (H.uv_index) uv = Math.max(uv, H.uv_index[j] || 0);
+      if (H.relative_humidity_2m) hum += H.relative_humidity_2m[j] || 0;
+    }
+    if (!n) { lo = hi = c.apparent_temperature; n = 1; }
+    var mph = us ? ' mph' : ' km/h', pop = D.precipitation_probability_max[i] || 0, code = today ? c.weather_code : D.weather_code[i];
+    function tile(name, big, small) { return '<div class="tl"><div class="soft">' + name + '</div><b>' + big + '</b><div class="soft">' + small + '</div></div>'; }
+    h = '<button class="x" data-do="close" aria-label="Close">Done</button><div class="wh"><div class="wi">' + icon(code, today ? c.is_day : 1) + '</div><h2>' + (today ? esc(data ? data.place : 'Today') : DN[d.getDay()] + ', ' + MN[d.getMonth()] + ' ' + d.getDate()) + '</h2><p><b>' + (today ? deg(c.temperature_2m) : deg(D.temperature_2m_max[i])) + '</b> ' + words(code) + '. High ' + deg(D.temperature_2m_max[i]) + ', low ' + deg(D.temperature_2m_min[i]) + '.</p></div><div class="dseg">';
+    for (j = t0; j < D.time.length; j++) h += '<button data-do="wxday" data-x="' + j + '"' + (j === i ? ' class="on"' : '') + '>' + (j === t0 ? 'Today' : DN[new Date((D.time[j] + 43200) * 1000).getDay()].slice(0, 3)) + icon(D.weather_code[j], 1) + '</button>';
+    h += '</div><div class="scroll">' + '<div class="hs">' + strip + '</div></div><div class="tls">' +
+      tile('Feels like', deg(lo) + ' to ' + deg(hi), today ? deg(c.apparent_temperature) + ' now' : 'Through the day') +
+      tile('Rain or snow', pop + '%', snow > 0 ? 'Snow, ' + amount('snow', { sum: snow }) : wet > 0 ? 'Rain, ' + amount('rain', { sum: wet }) : 'None expected') +
+      tile('Wind', H.wind_speed_10m ? 'Up to ' + Math.round(wind) + mph : 'Gusts ' + Math.round(gust) + mph, 'Gusts to ' + Math.round(gust) + mph) +
+      tile('UV index', H.uv_index ? Math.round(uv) : 'Unknown', uv >= 8 ? 'Very high' : uv >= 6 ? 'High, wear sunscreen' : uv >= 3 ? 'Moderate' : 'Low') +
+      tile('Humidity', H.relative_humidity_2m ? Math.round(hum / n) + '%' : 'Unknown', today ? 'Average, rest of today' : 'Average') +
+      tile('Sun', tm(D.sunrise[i] * 1000), 'Sets at ' + tm(D.sunset[i] * 1000)) + '</div>';
+    return h;
+  }
+
+  /* ================= GROCERY LIST ================= */
+  var groceries = [];
+  try { groceries = (JSON.parse(localStorage.getItem('list' + BASE)) || []).filter(function (g) { return g && typeof g.t === 'string'; }); } catch (e) { groceries = []; }
+  function inOrder() { var o = [], i, p; for (p = 0; p < 2; p++) for (i = 0; i < groceries.length; i++) if (!!groceries[i].d === !!p) o.push(i); return o; }
+  function left() { var n = 0, i; for (i = 0; i < groceries.length; i++) if (!groceries[i].d) n++; return n; }
+  var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.500l5 5L19.500 7" fill="none" stroke="#fff" stroke-width="3"/></svg>';
+  widget('list', { name: 'Grocery list', about: 'Tap to open it, type items and check them off', sizes: ['S', 'M', 'L', 'T'], draw: function (c) {
+    var O = inOrder(), n = left(), h = '', i, g, cols = c.cols > 1 && c.rows === 1 ? 2 : 1, fit = Math.floor((c.h - 46) / 25) * cols;
+    if (!groceries.length) return '<button class="pad" data-act="list" style="text-align:left"><div class="mid" style="left:0;right:0"><div class="lab soft">Groceries</div><div class="two">Tap to add items</div></div></button>';
+    for (i = 0; i < O.length && i < fit; i++) {
+      g = groceries[O[i]];
+      if (i === fit - 1 && O.length > fit) { h += '<div class="gi soft" style="width:' + 100 / cols + '%">' + (O.length - fit + 1) + ' more</div>'; break; }
+      h += '<div class="gi cut' + (g.d ? ' did' : '') + '" style="width:' + 100 / cols + '%"><i>' + (g.d ? CHECK : '') + '</i>' + esc(g.t) + '</div>';
+    }
+    return '<button class="pad" data-act="list" style="text-align:left"><div class="gt"><div class="lab">Groceries <span class="soft">' + (n || 'done') + '</span></div>' + h + '</div></button>';
+  } });
+  function listRows() {
+    var O = inOrder(), h = '', i, g;
+    if (!O.length) return '<p class="soft gempty">Your list is empty. Type an item, then press return.</p>';
+    for (i = 0; i < O.length; i++) { g = groceries[O[i]]; h += '<div class="gr2' + (g.d ? ' did' : '') + '"><button data-do="tick" data-x="' + O[i] + '" aria-pressed="' + !!g.d + '"><i>' + (g.d ? CHECK : '') + '</i>' + esc(g.t) + '</button><button class="gx" data-do="drop" data-x="' + O[i] + '" aria-label="Remove ' + esc(g.t) + '">×</button></div>'; }
+    return h;
+  }
+  function saveList() {
+    try { localStorage.setItem('list' + BASE, JSON.stringify(groceries)); } catch (e) {}
+    lastTouch = Date.now();
+    if ($('grows')) { $('grows').innerHTML = listRows(); $('gc').style.visibility = groceries.length > left() ? 'visible' : 'hidden'; $('gn').textContent = groceries.length ? left() + ' to get' : ''; }
+    render();
+  }
+  function openList(id) {
+    expand(id, '<div class="gh"><h2>Groceries <span id="gn" class="soft"></span></h2><button id="gc" class="alt" data-do="sweep">Clear checked</button><button data-do="close">Done</button></div>' +
+      '<form action="#"><input id="gi" type="text" maxlength="200" placeholder="Add an item" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"><button type="submit">Add</button></form><div class="scroll"><div id="grows"></div></div>', 'glist');
+    saveList(); $('gi').focus(); /* must happen inside the tap, or iOS won't bring up the keyboard */
+  }
+  function addItems() {
+    /* commas add several at once; an item already there comes back unchecked */
+    var g = $('gi'), parts, i, j, t, hit;
+    if (!g) return;
+    parts = g.value.split(',');
+    for (i = 0; i < parts.length; i++) {
+      t = parts[i].trim().replace(/\\s+/g, ' ').slice(0, 60); if (!t) continue;
+      for (hit = -1, j = 0; j < groceries.length; j++) if (groceries[j].t.toLowerCase() === t.toLowerCase()) hit = j;
+      if (hit >= 0) groceries[hit].d = false; else if (groceries.length < 150) groceries.push({ t: t, d: false });
+    }
+    g.value = ''; saveList(); g.focus();
+    var sc = $('wide').querySelector('.scroll'), last = left(); sc.scrollTop = Math.max(0, last * 48 - sc.clientHeight);
+  }
 
   /* ================= AIR QUALITY ================= */
   var AIR = [[50, 'Good', '#2f9e57', 'Great time to be outside.'], [100, 'Moderate', '#d9ab00', 'Fine for most people.'], [150, 'Unhealthy for some', '#e27a22', 'Take it easier outside if you have asthma.'], [200, 'Unhealthy', '#d0382f', 'Limit time outside.'], [300, 'Very unhealthy', '#8b4aa8', 'Stay inside if you can.'], [9999, 'Hazardous', '#7a2436', 'Stay inside with windows closed.']];
@@ -2051,11 +2196,11 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     } else {
       L = '<div class="nm">Drag to move. Tap to change.</div>';
       if (n > 1) L += '<button data-do="turn">Page ' + (page + 1) + ' of ' + n + '</button>';
-      R = '<button data-do="knock">Knock to wake</button><button data-do="reset">' + (sure ? 'Tap again to reset' : 'Reset') + '</button><button data-do="add" class="go">Add widget</button>';
+      R = (installed ? '' : '<button data-do="full">' + (isFull() ? 'Exit full screen' : 'Full screen') + '</button>') + '<button data-do="knock">Knock to wake</button><button data-do="reset">' + (sure ? 'Tap again to reset' : 'Reset') + '</button><button data-do="add" class="go">Add widget</button>';
     }
     $('el').innerHTML = L; $('er').innerHTML = R + '<button data-do="done" class="go">Done</button>';
   }
-  function edit(onoff) { editing = onoff; sel = null; sure = false; $('hint').style.display = 'none'; if (!onoff) { tidy(); try { localStorage.setItem('hint', '1'); } catch (e) {} } bar(); render(); }
+  function edit(onoff) { hideFull(); editing = onoff; sel = null; sure = false; $('hint').style.display = 'none'; if (!onoff) { tidy(); try { localStorage.setItem('hint', '1'); } catch (e) {} } bar(); render(); }
   function cycle(v, list) { for (var i = 0; i < list.length; i++) if (list[i] === v) return list[(i + 1) % list.length]; return list[0]; }
   $('edit').onclick = function (e) {
     var a = find(e.target, 'data-do'), o = sel && byId(sel), r, i, names;
@@ -2064,6 +2209,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     if (a === 'done') { edit(false); return; }
     if (a === 'add') { gallery(); return; }
     if (a === 'knock') { knockSheet(); return; }
+    if (a === 'full') { if (isFull()) leaveFull(); else goFull(); return; }
     if (a === 'turn') page = (page + 1) % pages();
     if (a === 'reset') { if (sure) { items = fresh(); page = 0; sure = false; save(); } else sure = true; }
     if (o) {
@@ -2090,14 +2236,46 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     sheet(h + '</div>', 'gal');
   }
   function sheet(h, id) { $('veil').innerHTML = '<div id="' + (id || 'sheet') + '" class="card">' + h + '</div>'; $('veil').style.display = 'block'; }
+  /* ---------- expanding view ----------
+     Grows out of the widget that was tapped. A tap outside shrinks it back. */
+  var from = null;
+  function toward(el) {
+    /* the transform that puts the open panel exactly over its widget */
+    var w = from && els[from], a, b;
+    if (!w) return 'scale(.9)';
+    a = w.getBoundingClientRect(); b = el.getBoundingClientRect();
+    return 'translate(' + (a.left - b.left).toFixed(1) + 'px,' + (a.top - b.top).toFixed(1) + 'px) scale(' + (a.width / b.width).toFixed(4) + ',' + (a.height / b.height).toFixed(4) + ')';
+  }
+  function expand(id, html, cls) {
+    from = id; $('veil').innerHTML = '<div id="wide" class="' + (cls || '') + '">' + html + '</div>'; $('veil').style.display = 'block';
+    var el = $('wide'), t = toward(el);
+    el.style.transition = 'none'; el.style.transform = t; el.style.opacity = .3;
+    el.offsetWidth; /* start from there */
+    el.style.transition = ''; el.style.transform = ''; el.style.opacity = '';
+  }
+  function collapse() {
+    var el = $('wide');
+    if (!el) { shut(); return; }
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    window.scrollTo(0, 0); render();
+    el.style.transform = toward(el); el.style.opacity = 0; $('veil').style.pointerEvents = 'none';
+    setTimeout(function () { $('veil').style.pointerEvents = ''; if ($('wide') === el) shut(); }, 230);
+  }
   function shut() { hush(); if (kSheet) { kSheet = false; clearInterval(kTimer); listen(false); } $('veil').style.display = 'none'; $('veil').innerHTML = ''; }
   function noteSheet(o) {
     sheet('<h2>Note</h2><textarea id="ta" maxlength="400"></textarea><button data-do="note" data-x="' + o.id + '">Save</button>');
     $('ta').value = o.opt.text || '';
   }
+  $('veil').addEventListener('submit', function (e) { e.preventDefault(); addItems(); }, false);
+  $('veil').addEventListener('focusin', function (e) { if (e.target.id === 'gi') $('wide').className = 'glist typing'; }, false);
+  $('veil').addEventListener('focusout', function (e) { if (e.target.id === 'gi') setTimeout(function () { var g = $('gi'); if (g && document.activeElement !== g) { $('wide').className = 'glist'; window.scrollTo(0, 0); } }, 120); }, false);
+  document.addEventListener('input', function () { lastTouch = Date.now(); }, false); /* typing counts as using it */
   $('veil').onclick = function (e) {
     var a = find(e.target, 'data-do'), k = find(e.target, 'data-k'), o;
     if (k) { o = addWidget(k, find(e.target, 'data-x')); if (o) { sel = o.id; shut(); bar(); render(); } else e.target.innerHTML = 'No room'; return; }
+    if (a === 'wxday') { $('wide').innerHTML = weatherView(+find(e.target, 'data-x')); return; }
+    if (a === 'tick' || a === 'drop') { var li = +find(e.target, 'data-x'); if (a === 'tick') groceries[li].d = !groceries[li].d; else groceries.splice(li, 1); saveList(); return; }
+    if (a === 'sweep') { groceries = groceries.filter(function (g) { return !g.d; }); saveList(); return; }
     if (a === 'blue') { bluetooth(); return; }
     if (a === 'beep') { speak(['This is your wall dashboard. Sound is working.']); return; }
     if (a === 'again2') { openSpeakers(true); return; }
@@ -2112,7 +2290,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     }
     if (a === 'note') { o = byId(find(e.target, 'data-x')); if (o) o.opt.text = $('ta').value; $('ta').blur(); window.scrollTo(0, 0); save(); shut(); render(); return; }
     if (a === 'count') { var v = events[+find(e.target, 'data-x')]; o = v && addWidget('countdown', 'S', { ev: { t: v.t, s: v.s } }); if (o) { shut(); render(); } else e.target.innerHTML = 'No room'; return; }
-    if (e.target === $('veil') || a === 'close') shut();
+    if (e.target === $('veil') || a === 'close') collapse();
   };
   function openEvent(v) {
     if (!v) return;
@@ -2122,12 +2300,38 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     sheet('<i class="' + color(v) + '"></i><h2>' + esc(v.t) + '</h2><p>' + w + '</p>' + (v.l ? '<p>' + esc(v.l) + '</p>' : '') + '<p class="soft">' + esc((data.calendars[v.c] || {}).name) + '</p>' + (v.s > Date.now() ? '<button data-do="count" data-x="' + v.i + '" class="alt">Count down</button>' : '') + '<button data-do="close">Done</button>');
   }
 
+  /* ---------- full screen ----------
+     Opened from its home screen icon, the dashboard is already full screen.
+     In a browser, a button appears for a few seconds after each touch. */
+  var installed = !!navigator.standalone || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches), fullT = 0;
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function offerFull(ms) {
+    if (installed || isFull() || editing || $('hint').style.display === 'block' || $('veil').style.display === 'block') return;
+    $('full').style.display = 'block'; clearTimeout(fullT); fullT = setTimeout(hideFull, ms);
+  }
+  function hideFull() { clearTimeout(fullT); $('full').style.display = 'none'; }
+  function goFull() {
+    var d = document.documentElement, ask = d.requestFullscreen || d.webkitRequestFullscreen, p;
+    hideFull();
+    if (!ask) { fullHelp(); return; }
+    try { p = ask.call(d); if (p && p.catch) p.catch(fullHelp); } catch (e) { fullHelp(); }
+  }
+  function leaveFull() { var out = document.exitFullscreen || document.webkitExitFullscreen; if (out) out.call(document); }
+  function fullHelp() {
+    sheet('<h2>Full screen for good</h2><p>Put the dashboard on your home screen. Opened from there, it never shows the address bar.</p><ol><li>Tap the Share button in Safari.</li><li>Tap Add to Home Screen, then Add.</li><li>Open it from the new icon.</li></ol><button data-do="close">Done</button>');
+  }
+  $('full').onclick = goFull;
+  function fullChanged() { hideFull(); bar(); }
+  document.addEventListener('fullscreenchange', fullChanged, false);
+  document.addEventListener('webkitfullscreenchange', fullChanged, false);
+
   /* ---------- touch ---------- */
   function find(el, attr) { while (el && el.getAttribute) { if (el.getAttribute(attr) !== null) return el.getAttribute(attr); el = el.parentNode; } return null; }
   var press = null, quiet = 0, volT = 0;
   function down(x, y, t) {
     lastTouch = Date.now(); $('dim').style.display = 'none';
-    if ($('veil').style.display === 'block' || $('edit').contains(t)) return;
+    if ($('veil').style.display === 'block' || $('edit').contains(t) || t === $('full')) return;
+    offerFull(6000);
     var me = press = { x: x, y: y, id: find(t, 'data-id'), moved: false };
     if (!editing) me.timer = setTimeout(function () { if (press === me && !me.moved) { press = null; quiet = Date.now(); edit(true); } }, 650);
   }
@@ -2177,12 +2381,14 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     if (a === 'brief') { openBrief(); return; }
     if (a === 'wear') { openWear(); return; }
     if (a === 'speakers') { openSpeakers(true); return; }
+    if (a === 'list') { openList(find(e.target, 'data-id')); return; }
+    if (find(e.target, 'data-wx') && wx) { expand(find(e.target, 'data-id'), weatherView(+find(e.target, 'data-wx')), 'wxv'); return; }
     if (a === 'zoom') { n = byId(find(e.target, 'data-id')); if (n) { n.opt.zoom = cycle(REACHN[n.opt.zoom] ? n.opt.zoom : 'area', REACH); save(); render(); } return; }
     if (find(e.target, 'data-m')) { musicKey(find(e.target, 'data-m')); return; }
     if (a === 'prev') anchor = step(-1);
     if (a === 'fwd') anchor = step(1);
     if (a === 'today') anchor = n;
-    if (v) { if (view === 'm' && anchor.getMonth() === n.getMonth()) anchor = n; view = v; }
+    if (v) { anchor = n; view = v; }
     if (id !== null) { openEvent(events[+id]); return; }
     if (d !== null) { anchor = midnight(new Date(+d)); view = '3'; }
     if (a || v || d !== null) render();
@@ -2250,7 +2456,7 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
       nextLoad = Date.now() + (failed ? Math.min(REFRESH, 10000 * Math.pow(2, misses)) : REFRESH);
       if (!failed) {
         /* pick up a newly deployed version, and start fresh once a night */
-        if (!editing && !$('veil').innerHTML && ((r.version !== VERSION && Date.now() - loaded > 60000) || (new Date().getHours() === 4 && Date.now() - loaded > 7200000))) { location.reload(); return; }
+        if (!editing && !$('veil').innerHTML && ((r.version !== VERSION && Date.now() - loaded > 60000) || (!isFull() && new Date().getHours() === 4 && Date.now() - loaded > 7200000))) { location.reload(); return; }
         use(r, Date.now());
         if (!r.weather && r.weatherUrl) get(r.weatherUrl, function (w) { if (w && w.current) { wx = Dash.weather = w; redraw(); } });
         if (!r.air && r.airUrl) get(r.airUrl, function (a) { if (a && a.current) { data.air = a; redraw(); } });
@@ -2272,17 +2478,17 @@ button:focus-visible{outline:2px solid #1573e6;outline-offset:1px}
     polls(); moveSong();
   }
   var Dash = window.Dash = {
-    widget: widget, data: null, weather: null, events: [], escape: esc, time: tm, knock: knocked, refresh: function () { draw2(); },
+    widget: widget, data: null, weather: null, events: [], escape: esc, time: tm, knock: knocked, expand: expand, refresh: function () { draw2(); },
     start: function () {
       measure(); loadLayout(); view = homeView(); slots();
       try { var saved = JSON.parse(localStorage.getItem('dash' + BASE)); if (saved && saved.d) use(saved.d, saved.t); } catch (e) {}
       try { if (!localStorage.getItem('hint')) $('hint').style.display = 'block'; } catch (e) {}
       if (BASE && navigator.serviceWorker) navigator.serviceWorker.register(BASE + '/sw.js', { scope: BASE }).catch(function () {});
-      loadPhoto(); tick(); setInterval(tick, 1000); setInterval(playRadar, 700);
+      loadPhoto(); tick(); offerFull(12000); setInterval(tick, 1000); setInterval(playRadar, 700);
       document.addEventListener('visibilitychange', function () { if (!document.hidden) { nextLoad = Math.min(nextLoad, lastOk + 60000); tick(); } }, false);
       window.onresize = function () {
         drawSky();
-        if ($('ta')) return; /* the keyboard is up */
+        if ($('ta') || $('gi')) return; /* the keyboard is up */
         var k = G.key; measure(); if (G.key !== k) { loadLayout(); page = 0; sel = null; view = homeView(); }
         slots(); bar(); render();
       };
